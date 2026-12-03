@@ -11,40 +11,44 @@
     <img src="icons/icon128.png" alt="" class="mark" />
     <div>
       <h1>Side by Side</h1>
-      <p>Watch together, from anywhere.</p>
+      <p data-i18n="tagline"></p>
     </div>
   </header>
 
   <!-- ============ Not in a room ============ -->
   <section id="setup">
     <div class="field">
-      <label for="name">Your name</label>
-      <input id="name" maxlength="30" placeholder="What should others see?" autocomplete="off" />
+      <label for="name" data-i18n="yourName"></label>
+      <input id="name" maxlength="30" data-i18n-ph="namePlaceholder" autocomplete="off" />
     </div>
 
     <button id="create" class="cta">
-      <span>Create a room</span>
+      <span data-i18n="createRoom"></span>
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
     </button>
 
-    <div class="or"><span>or join with a code</span></div>
+    <div class="or"><span data-i18n="orJoin"></span></div>
 
     <div class="join">
       <input id="room" maxlength="6" placeholder="K7P2QX" autocomplete="off" spellcheck="false" />
-      <button id="join" class="ghost">Join</button>
+      <button id="join" class="ghost" data-i18n="join"></button>
     </div>
 
     <div class="sites">
       <span class="chip yt">YouTube</span>
       <span class="chip nf">Netflix</span>
       <span class="chip pv">Prime Video</span>
+      <span class="chip dp">Disney+ <small>beta</small></span>
+      <span class="chip mx">Max <small>beta</small></span>
+      <span class="chip at">Apple TV+ <small>beta</small></span>
+      <span class="chip vm">Vimeo</span>
     </div>
 
     <details>
-      <summary>Server settings</summary>
+      <summary data-i18n="serverSettings"></summary>
       <div class="field">
-        <label for="server">Server URL</label>
-        <input id="server" placeholder="ws://localhost:8787" spellcheck="false" />
+        <label for="server" data-i18n="serverUrl"></label>
+        <input id="server" placeholder="wss://side-by-side.side-by-side-cloudflare.workers.dev" spellcheck="false" />
       </div>
     </details>
   </section>
@@ -53,26 +57,26 @@
   <section id="inroom" hidden>
     <div class="room-card">
       <div class="room-top">
-        <span class="badge"><span class="dot" id="dot"></span><span id="statusText">Connecting…</span></span>
+        <span class="badge"><span class="dot" id="dot"></span><span id="statusText"></span></span>
       </div>
       <div class="code" id="code"></div>
-      <p class="code-hint">Share this code with the other person</p>
+      <p class="code-hint" data-i18n="shareCode"></p>
       <button id="copy" class="ghost wide">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-        <span>Copy invite</span>
+        <span data-i18n="copyInvite"></span>
       </button>
     </div>
 
-    <h2>In this room</h2>
+    <h2 data-i18n="inThisRoom"></h2>
     <ul id="members"></ul>
 
     <div class="steps">
-      <div><b>1</b> Open the same video on YouTube, Netflix or Prime.</div>
-      <div><b>2</b> Play, pause or skip — it happens for both of you.</div>
-      <div><b>3</b> Tap the camera button on the video to see each other.</div>
+      <div><b>1</b> <span data-i18n="step1"></span></div>
+      <div><b>2</b> <span data-i18n="step2"></span></div>
+      <div><b>3</b> <span data-i18n="step3"></span></div>
     </div>
 
-    <button id="leave" class="leave">Leave room</button>
+    <button id="leave" class="leave" data-i18n="leaveRoom"></button>
   </section>
 
   <div class="err" id="err"></div>

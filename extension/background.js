@@ -2,7 +2,7 @@
 // between the popup and the video tab(s).
 
 // Public server everyone uses unless they set their own in "Server settings".
-const DEFAULT_SERVER = 'ws://localhost:8787';
+const DEFAULT_SERVER = 'wss://side-by-side.side-by-side-cloudflare.workers.dev';
 
 const t = (key, ...subs) => chrome.i18n.getMessage(key, subs.map(String)) || key;
 

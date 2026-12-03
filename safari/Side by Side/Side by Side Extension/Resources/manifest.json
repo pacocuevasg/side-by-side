@@ -1,17 +1,20 @@
 {
   "manifest_version": 3,
-  "name": "Side by Side",
-  "version": "1.0.0",
-  "description": "Watch YouTube, Netflix and Prime Video in sync with someone far away — and see each other while you watch.",
+  "name": "__MSG_appName__",
+  "short_name": "Side by Side",
+  "version": "1.1.0",
+  "description": "__MSG_appDesc__",
+  "default_locale": "en",
   "permissions": [
-    "storage"
+    "storage",
+    "activeTab"
   ],
   "background": {
     "service_worker": "background.js"
   },
   "action": {
     "default_popup": "popup.html",
-    "default_title": "Side by Side",
+    "default_title": "__MSG_appName__",
     "default_icon": {
       "16": "icons/icon16.png",
       "32": "icons/icon32.png"
@@ -27,7 +30,13 @@
         "*://*.amazon.com.mx/*",
         "*://*.amazon.es/*",
         "*://*.amazon.co.uk/*",
-        "*://*.amazon.de/*"
+        "*://*.amazon.de/*",
+        "*://*.disneyplus.com/*",
+        "*://*.max.com/*",
+        "*://*.hbomax.com/*",
+        "*://tv.apple.com/*",
+        "*://*.vimeo.com/*",
+        "https://pacocuevasg.github.io/side-by-side/*"
       ],
       "js": [
         "content.js"
@@ -46,12 +55,6 @@
       "run_at": "document_idle"
     }
   ],
-  "icons": {
-    "16": "icons/icon16.png",
-    "32": "icons/icon32.png",
-    "48": "icons/icon48.png",
-    "128": "icons/icon128.png"
-  },
   "web_accessible_resources": [
     {
       "resources": [
@@ -62,5 +65,10 @@
       ]
     }
   ],
-  "short_name": "Side by Side"
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
 }

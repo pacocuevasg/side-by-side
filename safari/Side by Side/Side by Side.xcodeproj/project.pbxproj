@@ -22,6 +22,7 @@
 		E39B7E0F30C147E50030DFD9 /* netflix-main.js in Resources */ = {isa = PBXBuildFile; fileRef = E39B7E0730C147E50030DFD9 /* netflix-main.js */; };
 		E39B7E1030C147E50030DFD9 /* popup.html in Resources */ = {isa = PBXBuildFile; fileRef = E39B7E0830C147E50030DFD9 /* popup.html */; };
 		E39B7E1130C147E50030DFD9 /* icons in Resources */ = {isa = PBXBuildFile; fileRef = E39B7E0930C147E50030DFD9 /* icons */; };
+		E39B7F1130C147E50030DFD9 /* _locales in Resources */ = {isa = PBXBuildFile; fileRef = E39B7F0930C147E50030DFD9 /* _locales */; };
 		E39B7E1230C147E50030DFD9 /* manifest.json in Resources */ = {isa = PBXBuildFile; fileRef = E39B7E0A30C147E50030DFD9 /* manifest.json */; };
 		E39B7E1330C147E50030DFD9 /* popup.css in Resources */ = {isa = PBXBuildFile; fileRef = E39B7E0B30C147E50030DFD9 /* popup.css */; };
 		E39B7E1430C147E50030DFD9 /* content.js in Resources */ = {isa = PBXBuildFile; fileRef = E39B7E0C30C147E50030DFD9 /* content.js */; };
@@ -70,6 +71,7 @@
 		E39B7E0730C147E50030DFD9 /* netflix-main.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; name = "netflix-main.js"; path = "Resources/netflix-main.js"; sourceTree = "<group>"; };
 		E39B7E0830C147E50030DFD9 /* popup.html */ = {isa = PBXFileReference; lastKnownFileType = text.html; name = popup.html; path = Resources/popup.html; sourceTree = "<group>"; };
 		E39B7E0930C147E50030DFD9 /* icons */ = {isa = PBXFileReference; lastKnownFileType = folder; name = icons; path = Resources/icons; sourceTree = "<group>"; };
+		E39B7F0930C147E50030DFD9 /* _locales */ = {isa = PBXFileReference; lastKnownFileType = folder; name = _locales; path = Resources/_locales; sourceTree = "<group>"; };
 		E39B7E0A30C147E50030DFD9 /* manifest.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; name = manifest.json; path = Resources/manifest.json; sourceTree = "<group>"; };
 		E39B7E0B30C147E50030DFD9 /* popup.css */ = {isa = PBXFileReference; lastKnownFileType = text.css; name = popup.css; path = Resources/popup.css; sourceTree = "<group>"; };
 		E39B7E0C30C147E50030DFD9 /* content.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; name = content.js; path = Resources/content.js; sourceTree = "<group>"; };
@@ -153,6 +155,7 @@
 				E39B7E0730C147E50030DFD9 /* netflix-main.js */,
 				E39B7E0830C147E50030DFD9 /* popup.html */,
 				E39B7E0930C147E50030DFD9 /* icons */,
+				E39B7F0930C147E50030DFD9 /* _locales */,
 				E39B7E0A30C147E50030DFD9 /* manifest.json */,
 				E39B7E0B30C147E50030DFD9 /* popup.css */,
 				E39B7E0C30C147E50030DFD9 /* content.js */,
@@ -266,6 +269,7 @@
 				E39B7E1030C147E50030DFD9 /* popup.html in Resources */,
 				E39B7E0D30C147E50030DFD9 /* popup.js in Resources */,
 				E39B7E1130C147E50030DFD9 /* icons in Resources */,
+				E39B7F1130C147E50030DFD9 /* _locales in Resources */,
 				E39B7E1230C147E50030DFD9 /* manifest.json in Resources */,
 				E39B7E0F30C147E50030DFD9 /* netflix-main.js in Resources */,
 			);

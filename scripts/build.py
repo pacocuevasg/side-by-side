@@ -49,8 +49,12 @@ def firefox_manifest(m):
 def build_safari():
     proj = os.path.join(ROOT, "safari", "Side by Side", "Side by Side.xcodeproj")
     build = os.path.join(ROOT, "safari", "build")
+    # The Xcode project keeps its own copy of the extension: refresh it from extension/ first.
+    res = os.path.join(ROOT, "safari", "Side by Side", "Side by Side Extension", "Resources")
+    shutil.rmtree(res)
+    shutil.copytree(EXT, res, ignore=shutil.ignore_patterns(".*"))
     subprocess.run([
-        "xcodebuild", "-project", proj, "-scheme", "Side by Side (macOS)", "-configuration", "Release",
+        "xcodebuild", "-project", proj, "-scheme", "Side by Side", "-configuration", "Release",
         "-derivedDataPath", build, "CODE_SIGN_IDENTITY=-", "CODE_SIGN_STYLE=Manual", "DEVELOPMENT_TEAM=",
         "-quiet", "build",
     ], check=True)
