@@ -24,6 +24,8 @@ nav { display: flex; align-items: center; justify-content: space-between; paddin
 .brand img { width: 34px; height: 34px; }
 nav .links { display: flex; gap: 22px; align-items: center; font-size: 14px; color: var(--muted); }
 nav .links a { text-decoration: none; }
+.brand, nav .links a, nav .links button { white-space: nowrap; }
+@media (max-width: 860px) { nav .links a { display: none; } }
 nav .links a:hover { color: var(--text); }
 .lang { all: unset; cursor: pointer; font-size: 13px; font-weight: 700; padding: 5px 10px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); }
 
