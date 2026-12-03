@@ -1,0 +1,8 @@
+services:
+  - type: web
+    name: side-by-side-sync
+    runtime: node
+    plan: free
+    rootDir: server
+    buildCommand: npm install
+    startCommand: npm start

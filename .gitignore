@@ -1,0 +1,8 @@
+node_modules/
+dist/
+tests/shots/
+tests/test.webm
+safari/**/build/
+safari/**/xcuserdata/
+safari/**/*.xcworkspace/xcuserdata/
+.DS_Store

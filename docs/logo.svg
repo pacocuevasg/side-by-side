@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FF8A4C"/>
+      <stop offset=".5" stop-color="#FF3D81"/>
+      <stop offset="1" stop-color="#7B5CFF"/>
+    </linearGradient>
+    <radialGradient id="shine" cx=".28" cy=".15" r=".85">
+      <stop offset="0" stop-color="#fff" stop-opacity=".3"/>
+      <stop offset=".6" stop-color="#fff" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="sh" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="20" stdDeviation="24" flood-color="#40002c" flood-opacity=".32"/>
+    </filter>
+  </defs>
+  <rect width="1024" height="1024" rx="232" fill="url(#bg)"/>
+  <rect width="1024" height="1024" rx="232" fill="url(#shine)"/>
+  <g filter="url(#sh)">
+    <!-- your screen and theirs, side by side -->
+    <rect x="136" y="322" width="392" height="380" rx="96" fill="#fff" fill-opacity=".42"/>
+    <rect x="496" y="322" width="392" height="380" rx="96" fill="#fff"/>
+    <!-- one shared play button -->
+    <path d="M440 420 Q440 384 471 402 L626 492 Q656 512 626 532 L471 622 Q440 640 440 604 Z" fill="#FF3D81"/>
+  </g>
+</svg>

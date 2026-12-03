@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<!-- Source of docs/hero.png. Render with:  python3 tests/render_hero.py -->
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { width: 1600px; height: 980px; overflow: hidden; position: relative;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif; color: #fff;
+    background: #0f0c15; -webkit-font-smoothing: antialiased; }
+  .glow1 { position: absolute; width: 900px; height: 700px; left: -200px; top: -300px; background: radial-gradient(closest-side, rgba(255, 61, 129, .45), transparent); filter: blur(30px); }
+  .glow2 { position: absolute; width: 900px; height: 700px; right: -250px; top: -200px; background: radial-gradient(closest-side, rgba(123, 92, 255, .40), transparent); filter: blur(30px); }
+  .glow3 { position: absolute; width: 1200px; height: 600px; left: 200px; bottom: -380px; background: radial-gradient(closest-side, rgba(255, 138, 76, .25), transparent); filter: blur(30px); }
+  header { position: absolute; top: 64px; left: 0; right: 0; text-align: center; }
+  .brand { display: inline-flex; align-items: center; gap: 22px; }
+  .brand img { width: 88px; height: 88px; border-radius: 22px; box-shadow: 0 14px 40px rgba(255, 61, 129, .45); }
+  h1 { font-size: 76px; font-weight: 800; letter-spacing: -.035em; }
+  p { margin-top: 18px; font-size: 27px; color: rgba(255, 255, 255, .72); font-weight: 500; letter-spacing: -.01em; }
+  p b { color: #fff; font-weight: 700; }
+  .window { position: absolute; left: 230px; top: 300px; width: 1240px; border-radius: 18px; overflow: hidden; background: #fff;
+    box-shadow: 0 40px 120px rgba(0, 0, 0, .65), 0 0 0 1px rgba(255, 255, 255, .12); }
+  .bar { height: 40px; background: #ececf0; display: flex; align-items: center; gap: 8px; padding: 0 16px; }
+  .bar i { width: 13px; height: 13px; border-radius: 50%; display: block; }
+  .bar .url { margin-left: 18px; flex: 1; max-width: 520px; height: 24px; border-radius: 7px; background: #fff; font-size: 13px; color: #666; display: flex; align-items: center; padding: 0 12px; }
+  .window img { display: block; width: 100%; }
+  .popup { position: absolute; left: 90px; top: 360px; width: 300px; border-radius: 22px; overflow: hidden;
+    box-shadow: 0 30px 90px rgba(0, 0, 0, .7), 0 0 0 1px rgba(255, 255, 255, .14); }
+  .popup img { display: block; width: 100%; }
+</style>
+</head>
+<body>
+  <div class="glow1"></div><div class="glow2"></div><div class="glow3"></div>
+  <header>
+    <div class="brand"><img src="../logo-512.png"><h1>Side by Side</h1></div>
+    <p>Watch <b>YouTube</b>, <b>Netflix</b> and <b>Prime Video</b> in sync — and see each other while you watch.</p>
+  </header>
+  <div class="window">
+    <div class="bar"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i><div class="url">youtube.com/watch?v=WhWc3b3KhnY</div></div>
+    <img src="../screenshots/watching.png">
+  </div>
+  <div class="popup"><img src="../screenshots/popup-room.png"></div>
+</body>
+</html>
