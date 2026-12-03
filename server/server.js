@@ -1,5 +1,5 @@
 // Side by Side — sync server.
-// It only relays small control messages (play / pause / position, reactions, WebRTC signaling)
+// It only relays small control messages (play / pause / position, chat, reactions, WebRTC signaling)
 // between the people in a room. It never sees or streams any video: everyone plays from their own account.
 
 const http = require('http');
@@ -8,7 +8,31 @@ const { WebSocketServer } = require('ws');
 const PORT = process.env.PORT || 8787;
 const MAX_ROOM_SIZE = 8;
 
-const server = http.createServer((req, res) => {
+const STUN = [{ urls: ['stun:stun.cloudflare.com:3478', 'stun:stun.l.google.com:19302'] }];
+
+// ICE servers for the video call. With CF_TURN_KEY_ID + CF_TURN_API_TOKEN set, it also hands out
+// short-lived Cloudflare TURN credentials (free up to 1,000 GB/month), so calls connect on strict networks too.
+async function iceServers() {
+  const { CF_TURN_KEY_ID: id, CF_TURN_API_TOKEN: token } = process.env;
+  if (!id || !token) return STUN;
+  try {
+    const r = await fetch(`https://rtc.live.cloudflare.com/v1/turn/keys/${id}/credentials/generate-ice-servers`, {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ ttl: 6 * 3600 }),
+    });
+    const j = await r.json();
+    return j.iceServers ? [].concat(j.iceServers) : STUN;
+  } catch {
+    return STUN;
+  }
+}
+
+const server = http.createServer(async (req, res) => {
+  if (req.url.startsWith('/turn')) {
+    res.writeHead(200, { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': '*', 'Cache-Control': 'no-store' });
+    return res.end(JSON.stringify({ iceServers: await iceServers() }));
+  }
   res.writeHead(200, { 'Content-Type': 'text/plain; charset=utf-8' });
   res.end('Side by Side sync server is running\n');
 });
@@ -98,7 +122,10 @@ wss.on('connection', (ws) => {
       case 'state':
       case 'state-request':
       case 'reaction':
+      case 'chat':
+      case 'countdown':
       case 'signal': {
+        if (msg.type === 'chat') msg.text = String(msg.text || '').slice(0, 500);
         // 'signal' = WebRTC negotiation for the video call (offer, answer, ICE candidates).
         const room = ws.room && rooms.get(ws.room);
         if (!room) return;

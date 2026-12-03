@@ -1,4 +1,12 @@
 const $ = (id) => document.getElementById(id);
+const t = (key, ...subs) => chrome.i18n.getMessage(key, subs.map(String)) || key;
+const JOIN_PAGE = 'https://pacocuevasg.github.io/side-by-side/join.html';
+const VIDEO_SITES = /(youtube\.com\/(watch|shorts|live)|netflix\.com\/watch|primevideo\.com|amazon\.[a-z.]+\/.*(gp\/video|dp\/)|disneyplus\.com|max\.com|tv\.apple\.com|vimeo\.com\/)/;
+
+// Translate the static text.
+document.documentElement.lang = chrome.i18n.getUILanguage().split('-')[0];
+for (const el of document.querySelectorAll('[data-i18n]')) el.textContent = t(el.dataset.i18n);
+for (const el of document.querySelectorAll('[data-i18n-ph]')) el.placeholder = t(el.dataset.i18nPh);
 
 function randomCode() {
   const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; // no 0/O or 1/I, so it's easy to read out loud
@@ -14,10 +22,13 @@ function color(name) {
 }
 const initials = (n) => String(n || '?').trim().split(/\s+/).map((w) => w[0]).slice(0, 2).join('').toUpperCase();
 
-function render({ status, settings }) {
-  if (settings) {
-    if (!$('name').value) $('name').value = settings.name || '';
-    if (!$('server').value) $('server').value = settings.serverUrl || '';
+let filled = false;
+function render({ status, settings, defaultServer }) {
+  if (settings && !filled) {
+    filled = true;
+    $('name').value = settings.name || '';
+    $('server').value = settings.customServer || '';
+    $('server').placeholder = defaultServer || '';
   }
   const room = status.room || settings?.room || '';
   $('setup').hidden = !!room;
@@ -38,7 +49,7 @@ function render({ status, settings }) {
 
   $('dot').classList.toggle('on', status.connected);
   const n = status.members.length;
-  $('statusText').textContent = !status.connected ? 'Connecting…' : n > 1 ? `${n} connected` : 'Waiting for someone';
+  $('statusText').textContent = !status.connected ? t('connecting') : n > 1 ? t('nConnected', n) : t('waitingForSomeone');
 
   const ul = $('members');
   ul.innerHTML = '';
@@ -50,20 +61,20 @@ function render({ status, settings }) {
     av.textContent = initials(m.name);
     const nm = document.createElement('span');
     nm.className = 'n';
-    nm.textContent = m.name + (m.id === status.you ? ' (you)' : '');
+    nm.textContent = m.name + (m.id === status.you ? t('youSuffix') : '');
     li.append(av, nm);
     if (m.host) {
-      const t = document.createElement('span');
-      t.className = 'tag';
-      t.textContent = 'host';
-      li.append(t);
+      const tag = document.createElement('span');
+      tag.className = 'tag';
+      tag.textContent = t('host');
+      li.append(tag);
     }
     ul.appendChild(li);
   }
   if (n < 2) {
     const li = document.createElement('li');
     li.className = 'waiting';
-    li.textContent = 'The other person will show up here';
+    li.textContent = t('otherWillShow');
     ul.appendChild(li);
   }
 }
@@ -75,11 +86,24 @@ async function refresh() {
 
 function join(room) {
   const name = $('name').value.trim();
-  if (!name) { $('err').textContent = 'Type your name first'; $('name').focus(); return; }
-  if (!/^[A-Z0-9]{4,12}$/.test(room)) { $('err').textContent = "That code doesn't look right"; $('room').focus(); return; }
+  if (!name) { $('err').textContent = t('typeNameFirst'); $('name').focus(); return; }
+  if (!/^[A-Z0-9]{4,12}$/.test(room)) { $('err').textContent = t('badCode'); $('room').focus(); return; }
   $('err').textContent = '';
-  chrome.runtime.sendMessage({ cmd: 'join', room, name, serverUrl: $('server').value.trim() || undefined })
+  chrome.runtime.sendMessage({ cmd: 'saveSettings', customServer: $('server').value.trim() })
+    .then(() => chrome.runtime.sendMessage({ cmd: 'join', room, name }))
     .then(() => setTimeout(refresh, 300));
+}
+
+// The invite link opens the project's join page, which puts the other person in the
+// room and sends them to the same video (when the current tab is a video page).
+async function inviteLink(code) {
+  const params = new URLSearchParams({ r: code });
+  try {
+    const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
+    const url = tab?.url?.replace(/#.*$/, '');
+    if (url && VIDEO_SITES.test(url)) params.set('v', url);
+  } catch {}
+  return `${JOIN_PAGE}#${params}`;
 }
 
 $('create').onclick = () => join(randomCode());
@@ -87,13 +111,13 @@ $('join').onclick = () => join($('room').value.trim().toUpperCase());
 $('room').addEventListener('keydown', (e) => { if (e.key === 'Enter') $('join').click(); });
 $('leave').onclick = () => chrome.runtime.sendMessage({ cmd: 'leave' }).then(refresh);
 $('copy').onclick = async () => {
-  const code = $('code').dataset.code;
-  await navigator.clipboard.writeText(`Let's watch something together 🍿 Open Side by Side and join with code ${code}`);
+  const link = await inviteLink($('code').dataset.code);
+  await navigator.clipboard.writeText(t('inviteText', link));
   const label = $('copy').querySelector('span');
-  label.textContent = 'Copied!';
-  setTimeout(() => (label.textContent = 'Copy invite'), 1400);
+  label.textContent = t('copied');
+  setTimeout(() => (label.textContent = t('copyInvite')), 1800);
 };
-$('server').onchange = () => chrome.runtime.sendMessage({ cmd: 'saveSettings', serverUrl: $('server').value.trim() });
+$('server').onchange = () => chrome.runtime.sendMessage({ cmd: 'saveSettings', customServer: $('server').value.trim() });
 $('name').onchange = () => chrome.runtime.sendMessage({ cmd: 'saveSettings', name: $('name').value.trim() });
 
 chrome.runtime.onMessage.addListener((msg) => { if (msg.evt === 'status') refresh(); });

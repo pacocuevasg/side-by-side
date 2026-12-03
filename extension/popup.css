@@ -58,9 +58,11 @@ button { font: inherit; cursor: pointer; border: 0; color: var(--text); }
 .join input { text-transform: uppercase; letter-spacing: .3em; font: 700 16px/1 ui-monospace, "SF Mono", Menlo, monospace; text-align: center; }
 .join input::placeholder { letter-spacing: .3em; }
 
-.sites { display: flex; gap: 6px; justify-content: center; margin-top: 18px; }
+.sites { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-top: 18px; }
 .chip { font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: rgba(255, 255, 255, .05); border: 1px solid var(--line); color: var(--muted); }
-.chip.yt::before, .chip.nf::before, .chip.pv::before { content: "●"; margin-right: 5px; }
+.chip::before { content: "●"; margin-right: 5px; }
+.chip.dp::before { color: #2bb7ff; } .chip.mx::before { color: #7b5cff; } .chip.at::before { color: #e8e8ea; } .chip.vm::before { color: #1ab7ea; }
+.chip small { font-weight: 600; opacity: .7; margin-left: 3px; }
 .chip.yt::before { color: #ff3b30; } .chip.nf::before { color: #e50914; } .chip.pv::before { color: #1fa3ff; }
 
 details { margin-top: 16px; color: var(--muted); }

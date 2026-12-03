@@ -1,10 +1,12 @@
 // Quick test: two people join a room and send each other play/pause, reactions and WebRTC signals.
+// Set SERVER_URL to test another server (e.g. the Cloudflare Worker: SERVER_URL=ws://localhost:8788 npm test).
 process.env.PORT = process.env.PORT || '8799';
 const assert = require('assert');
 const WebSocket = require('ws');
-const { server } = require('./server');
+const server = process.env.SERVER_URL ? null : require('./server').server;
 
-const URL = `ws://localhost:${process.env.PORT}`;
+const URL = process.env.SERVER_URL || `ws://localhost:${process.env.PORT}`;
+const HTTP = URL.replace(/^ws/, 'http');
 const open = () => new Promise((res) => {
   const ws = new WebSocket(URL);
   ws.msgs = [];
@@ -49,6 +51,18 @@ const last = (ws, type) => [...ws.msgs].reverse().find((m) => m.type === type);
   assert.equal(last(a, 'signal').data.description.type, 'offer');
   assert.equal(last(a, 'signal').fromId, last(b, 'room').you);
 
+  // Chat and countdown are relayed too.
+  b.send(JSON.stringify({ type: 'chat', text: 'hola 👋' }));
+  a.send(JSON.stringify({ type: 'countdown', at: Date.now() + 3000 }));
+  await wait(100);
+  assert.equal(last(a, 'chat').text, 'hola 👋');
+  assert.equal(last(a, 'chat').from, 'Sam');
+  assert.ok(last(b, 'countdown').at);
+
+  // ICE servers endpoint for the video call.
+  const ice = await (await fetch(HTTP + '/turn')).json();
+  assert.ok(Array.isArray(ice.iceServers) && ice.iceServers.length > 0);
+
   // When the host leaves, Sam becomes host.
   a.close();
   await wait(150);
@@ -62,6 +76,6 @@ const last = (ws, type) => [...ws.msgs].reverse().find((m) => m.type === type);
 
   b.close(); bad.close();
   console.log('✅ All server tests passed');
-  server.close();
+  if (server) server.close();
   process.exit(0);
 })().catch((e) => { console.error('❌', e); process.exit(1); });

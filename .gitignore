@@ -6,3 +6,4 @@ safari/**/build/
 safari/**/xcuserdata/
 safari/**/*.xcworkspace/xcuserdata/
 .DS_Store
+.wrangler/

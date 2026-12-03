@@ -1,0 +1,16 @@
+name = "side-by-side"
+main = "src/index.js"
+compatibility_date = "2025-09-01"
+
+[[durable_objects.bindings]]
+name = "ROOMS"
+class_name = "Rooms"
+
+# The free plan supports SQLite-backed Durable Objects.
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Rooms"]
+
+# Optional, for reliable video calls on strict networks (Cloudflare TURN, free up to 1,000 GB/month):
+#   npx wrangler secret put CF_TURN_KEY_ID
+#   npx wrangler secret put CF_TURN_API_TOKEN

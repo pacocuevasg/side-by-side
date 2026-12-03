@@ -1,0 +1,212 @@
+{
+  "appName": {
+    "message": "Side by Side"
+  },
+  "appDesc": {
+    "message": "Ve YouTube, Netflix, Prime Video y más sincronizado con alguien a distancia, y véanse mientras ven."
+  },
+  "tagline": {
+    "message": "Vean juntos, desde donde sea."
+  },
+  "yourName": {
+    "message": "Tu nombre"
+  },
+  "namePlaceholder": {
+    "message": "¿Cómo te ven los demás?"
+  },
+  "createRoom": {
+    "message": "Crear sala nueva"
+  },
+  "orJoin": {
+    "message": "o únete con un código"
+  },
+  "join": {
+    "message": "Unirme"
+  },
+  "serverSettings": {
+    "message": "Ajustes del servidor"
+  },
+  "serverUrl": {
+    "message": "URL del servidor"
+  },
+  "connecting": {
+    "message": "Conectando…"
+  },
+  "nConnected": {
+    "message": "$1 conectados"
+  },
+  "waitingForSomeone": {
+    "message": "Esperando a alguien"
+  },
+  "shareCode": {
+    "message": "Pásale el enlace o este código a la otra persona"
+  },
+  "copyInvite": {
+    "message": "Copiar enlace de invitación"
+  },
+  "copied": {
+    "message": "¡Copiado! Pégalo en WhatsApp, iMessage…"
+  },
+  "inThisRoom": {
+    "message": "En la sala"
+  },
+  "otherWillShow": {
+    "message": "Aquí aparecerá la otra persona"
+  },
+  "step1": {
+    "message": "Abran el mismo video en YouTube, Netflix, Prime Video…"
+  },
+  "step2": {
+    "message": "Pausa, play o adelanta: al otro le pasa igual."
+  },
+  "step3": {
+    "message": "Toca el botón de cámara en el video para verse."
+  },
+  "leaveRoom": {
+    "message": "Salir de la sala"
+  },
+  "typeNameFirst": {
+    "message": "Escribe tu nombre primero"
+  },
+  "badCode": {
+    "message": "Ese código no se ve bien"
+  },
+  "youSuffix": {
+    "message": " (tú)"
+  },
+  "inviteText": {
+    "message": "Veamos algo juntos 🍿 $1"
+  },
+  "peerJoined": {
+    "message": "$1 entró a la sala"
+  },
+  "peerLeft": {
+    "message": "$1 salió de la sala"
+  },
+  "invalidServer": {
+    "message": "URL del servidor inválida"
+  },
+  "cantConnect": {
+    "message": "No se pudo conectar al servidor"
+  },
+  "adPlaying": {
+    "message": "Anuncio en curso · te sincronizo al terminar"
+  },
+  "pressPlayOnce": {
+    "message": "Dale play una vez aquí para que el navegador permita reproducir"
+  },
+  "actPlay": {
+    "message": "le dio play"
+  },
+  "actPause": {
+    "message": "pausó"
+  },
+  "actSeek": {
+    "message": "saltó a $1"
+  },
+  "actSync": {
+    "message": "te sincronizó"
+  },
+  "actRate": {
+    "message": "puso la velocidad en $1×"
+  },
+  "waitingFor": {
+    "message": "Esperando a que a $1 le cargue…"
+  },
+  "camDenied": {
+    "message": "Permiso de cámara denegado. Actívalo en el candado de la barra de direcciones."
+  },
+  "camError": {
+    "message": "No pude abrir la cámara o el micrófono"
+  },
+  "roomTitle": {
+    "message": "Side by Side · $1"
+  },
+  "roomAlone": {
+    "message": "Sala $1"
+  },
+  "reconnecting": {
+    "message": "Reconectando…"
+  },
+  "offline": {
+    "message": "sin conexión"
+  },
+  "waitingShort": {
+    "message": "esperando a alguien…"
+  },
+  "openVideo": {
+    "message": "abre un video"
+  },
+  "adShort": {
+    "message": "anuncio en curso"
+  },
+  "inSync": {
+    "message": "sincronizado · $1"
+  },
+  "host": {
+    "message": "anfitrión"
+  },
+  "you": {
+    "message": "Tú"
+  },
+  "guest": {
+    "message": "Invitado"
+  },
+  "isWatching": {
+    "message": "$1 está viendo"
+  },
+  "goToVideo": {
+    "message": "Ir al video"
+  },
+  "close": {
+    "message": "Cerrar"
+  },
+  "clickToHear": {
+    "message": "🔊 Toca para escuchar"
+  },
+  "tipMinimize": {
+    "message": "Side by Side — clic para minimizar"
+  },
+  "tipCallOn": {
+    "message": "Encender cámara y micrófono"
+  },
+  "tipCallOff": {
+    "message": "Apagar cámara y micrófono"
+  },
+  "tipMic": {
+    "message": "Micrófono"
+  },
+  "tipCam": {
+    "message": "Cámara"
+  },
+  "tipReact": {
+    "message": "Reacciones"
+  },
+  "tipChat": {
+    "message": "Chat"
+  },
+  "tipInvite": {
+    "message": "Copiar enlace de invitación"
+  },
+  "tipCountdown": {
+    "message": "Arrancar juntos: 3, 2, 1…"
+  },
+  "inviteCopied": {
+    "message": "Enlace copiado — mándalo por WhatsApp o donde quieras"
+  },
+  "chatPlaceholder": {
+    "message": "Escribe un mensaje…"
+  },
+  "chatEmpty": {
+    "message": "Saluda 👋"
+  },
+  "countdownBy": {
+    "message": "$1 inició la cuenta regresiva"
+  },
+  "joinPrompt": {
+    "message": "Unirte a la sala $1"
+  },
+  "joinedRoom": {
+    "message": "Ya estás en la sala $1"
+  }
+}

@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Join a Side by Side room</title>
+  <meta name="robots" content="noindex">
+  <meta property="og:title" content="You're invited to watch together 🍿">
+  <meta property="og:description" content="Join the room on Side by Side: watch in sync and see each other while you watch.">
+  <meta property="og:image" content="https://pacocuevasg.github.io/side-by-side/hero.png">
+  <link rel="icon" href="logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="site.css">
+  <script>
+    window.STRINGS = {
+      en: {
+        pageTitle: 'Join a Side by Side room',
+        invited: 'You’re invited to watch together 🍿', room: 'Room',
+        willOpen: 'You’ll go straight to: $1', yourName: 'Your name', namePh: 'What should others see?',
+        join: 'Join and open the video', joinNoVideo: 'Join the room',
+        checking: 'Looking for the extension…', typeName: 'Type your name first',
+        joined: 'You’re in! Now open a video on YouTube, Netflix, Prime Video…',
+        badLink: 'This invite link looks broken. Ask for a new one.',
+        needExt: 'First, install Side by Side', needExtD: 'It’s a free browser extension. Install it, then open this link again.',
+        install: 'Install Side by Side', already: 'Already installed? Open the video and join from there',
+        home: 'What is Side by Side?'
+      },
+      es: {
+        pageTitle: 'Únete a una sala de Side by Side',
+        invited: 'Te invitaron a ver algo juntos 🍿', room: 'Sala',
+        willOpen: 'Irás directo a: $1', yourName: 'Tu nombre', namePh: '¿Cómo te ven los demás?',
+        join: 'Unirme y abrir el video', joinNoVideo: 'Unirme a la sala',
+        checking: 'Buscando la extensión…', typeName: 'Escribe tu nombre primero',
+        joined: '¡Ya estás dentro! Ahora abre un video en YouTube, Netflix, Prime Video…',
+        badLink: 'Este enlace se ve roto. Pide uno nuevo.',
+        needExt: 'Primero, instala Side by Side', needExtD: 'Es una extensión gratis para tu navegador. Instálala y vuelve a abrir este enlace.',
+        install: 'Instalar Side by Side', already: '¿Ya la tienes? Abre el video y únete desde ahí',
+        home: '¿Qué es Side by Side?'
+      }
+    };
+  </script>
+  <script src="i18n.js"></script>
+</head>
+<body>
+  <div class="glow"></div>
+  <div class="wrap">
+    <nav>
+      <a class="brand" href="./"><img src="logo.svg" alt=""> Side by Side</a>
+      <div class="links"><button class="lang"></button></div>
+    </nav>
+
+    <div class="join-box">
+      <h1 style="font-size:30px;letter-spacing:-.02em;margin:0 0 6px" data-t="invited"></h1>
+      <div class="card" style="margin-top:22px">
+        <div class="small" style="text-transform:uppercase;letter-spacing:.08em;font-weight:700" data-t="room"></div>
+        <div class="code" id="code"></div>
+        <p class="video-line" id="videoLine" hidden></p>
+
+        <p class="small" id="checking" data-t="checking"></p>
+
+        <form id="joinForm" hidden>
+          <div class="field">
+            <label for="name" data-t="yourName"></label>
+            <input id="name" maxlength="30" data-t-ph="namePh" autocomplete="nickname">
+          </div>
+          <button class="btn primary" type="submit" id="joinBtn"></button>
+        </form>
+
+        <div id="install" hidden>
+          <h3 style="margin:4px 0 6px" data-t="needExt"></h3>
+          <p class="small" style="margin:0 0 16px" data-t="needExtD"></p>
+          <a class="btn primary" href="./#download" data-t="install"></a>
+          <p style="margin:14px 0 0"><a class="small" id="already" href="#" data-t="already"></a></p>
+        </div>
+
+        <p id="done" hidden data-t="joined"></p>
+        <p class="err" id="err"></p>
+      </div>
+      <p style="margin-top:18px"><a class="small" href="./" data-t="home"></a></p>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      const $ = (id) => document.getElementById(id);
+      const params = new URLSearchParams(location.hash.slice(1) || location.search.slice(1));
+      const room = (params.get('r') || '').toUpperCase();
+
+      // Only send people to the video services the extension supports (never to arbitrary links).
+      const ALLOWED = /(^|\.)(youtube\.com|netflix\.com|primevideo\.com|amazon\.(com|com\.mx|es|co\.uk|de)|disneyplus\.com|max\.com|hbomax\.com|tv\.apple\.com|vimeo\.com)$/;
+      let video = null;
+      try {
+        const u = new URL(params.get('v') || '');
+        if (u.protocol === 'https:' && ALLOWED.test(u.hostname)) video = u.href;
+      } catch {}
+
+      if (!/^[A-Z0-9]{4,12}$/.test(room)) {
+        $('checking').hidden = true;
+        document.addEventListener('langchange', () => ($('err').textContent = tr('badLink')));
+        return;
+      }
+
+      for (const ch of room) {
+        const s = document.createElement('span');
+        s.textContent = ch;
+        $('code').appendChild(s);
+      }
+      if (video) {
+        $('already').href = video + '#sbs=' + room;
+        document.addEventListener('langchange', () => {
+          $('videoLine').textContent = tr('willOpen', new URL(video).hostname.replace(/^www\./, ''));
+        });
+        $('videoLine').hidden = false;
+      } else {
+        $('already').hidden = true;
+      }
+      document.addEventListener('langchange', () => { $('joinBtn').textContent = tr(video ? 'join' : 'joinNoVideo'); });
+
+      // The extension's content script answers on this page (see extension/content.js).
+      let found = false;
+      window.addEventListener('message', (e) => {
+        if (e.source !== window || !e.data || e.data.source !== 'sbs-ext') return;
+        if (e.data.type === 'hello' && !found) {
+          found = true;
+          $('checking').hidden = true;
+          $('install').hidden = true;
+          $('joinForm').hidden = false;
+          if (e.data.name && !$('name').value) $('name').value = e.data.name;
+          if (!$('name').value) $('name').focus();
+        }
+        if (e.data.type === 'joined') {
+          if (video) location.href = video;
+          else { $('joinForm').hidden = true; $('done').hidden = false; }
+        }
+      });
+      window.postMessage({ source: 'sbs-page', type: 'hello' }, location.origin);
+      setTimeout(() => {
+        if (found) return;
+        if (document.documentElement.dataset.sbsInstalled) {
+          window.postMessage({ source: 'sbs-page', type: 'hello' }, location.origin);
+          return;
+        }
+        $('checking').hidden = true;
+        $('install').hidden = false;
+      }, 1500);
+
+      $('joinForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = $('name').value.trim();
+        if (!name) { $('err').textContent = tr('typeName'); $('name').focus(); return; }
+        $('err').textContent = '';
+        window.postMessage({ source: 'sbs-page', type: 'join', room, name }, location.origin);
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Side by Side — watch together, from anywhere</title>
+  <meta name="description" content="A free, open-source browser extension to watch YouTube, Netflix, Prime Video and more in sync with someone far away, with a built-in video call.">
+  <meta property="og:title" content="Side by Side — watch together, from anywhere">
+  <meta property="og:description" content="Watch YouTube, Netflix, Prime Video and more in sync with someone far away, and see each other while you watch.">
+  <meta property="og:image" content="https://pacocuevasg.github.io/side-by-side/hero.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="site.css">
+  <script>
+    window.STRINGS = {
+      en: {
+        pageTitle: 'Side by Side — watch together, from anywhere',
+        navFeatures: 'Features', navHow: 'How it works', navDownload: 'Download', navFaq: 'FAQ',
+        heroTitle: 'Movie night,<br><em>side by side.</em>',
+        heroSub: 'A free browser extension that keeps YouTube, Netflix, Prime Video and more in sync between two (or eight) people, with a video call right on top of the movie.',
+        heroCta: 'Download free', heroGh: 'View on GitHub',
+        heroNote: 'Chrome · Edge · Brave · Firefox · Safari on Mac — no sign-up, no ads.',
+        featTitle: 'Everything you need for a long-distance watch party',
+        featSub: 'Each person watches on their own account. Side by Side only syncs the controls.',
+        f1t: 'Perfect sync', f1d: 'Play, pause, skip and speed changes happen for everyone at the same moment.',
+        f2t: 'Video call built in', f2d: 'See and hear each other in small bubbles over the movie. No FaceTime juggling.',
+        f3t: 'Waits for everyone', f3d: 'If someone’s video stops to load, everybody pauses until it’s ready.',
+        f4t: 'Chat & reactions', f4d: 'Send messages and flying emoji without leaving fullscreen.',
+        f5t: '3, 2, 1… go', f5d: 'Start the movie with a countdown so nobody misses the first line.',
+        f6t: 'One-click invites', f6d: 'Send a link on WhatsApp: it puts the other person in the room and on the same video.',
+        howTitle: 'How it works',
+        s1t: 'Install the extension', s1d: 'Both of you add Side by Side to your browser. It takes a minute.',
+        s2t: 'Create a room and send the link', s2d: 'Open a video, click the extension and copy the invite link.',
+        s3t: 'Press play', s3d: 'Turn on the camera if you like. Everything you do happens for both.',
+        sitesTitle: 'Works with',
+        dlTitle: 'Download', dlSub: 'Free and open source (MIT). Pick your browser.',
+        dlChrome: 'Chrome, Edge, Brave, Opera', dlChromeD: 'Unzip, open the extensions page, turn on Developer mode and “Load unpacked”.',
+        dlFirefox: 'Firefox', dlFirefoxD: 'Firefox add-ons listing coming soon. Meanwhile, load the zip from about:debugging.',
+        dlSafari: 'Safari on Mac', dlSafariD: 'Unzip, move the app to Applications, open it once and turn the extension on in Safari.',
+        dlGo: 'Download →', dlGuide: 'Step-by-step install guide →',
+        faqTitle: 'Questions',
+        q1: 'Is it free? Do I need an account?', a1: 'Yes, it’s free and there’s no sign-up. You only need your own Netflix, Prime Video, etc. account to watch those services.',
+        q2: 'Is this piracy?', a2: 'No. Nothing is downloaded, streamed or recorded. Each person plays the movie from their own account; Side by Side only sends “play”, “pause” and “jump to 12:34”.',
+        q3: 'Is the video call private?', a3: 'The call goes straight between your browsers (WebRTC, encrypted). The sync server only relays small control messages and keeps nothing.',
+        q4: 'Does it work on phones or TVs?', a4: 'Not yet: it’s a desktop browser extension. Both people need a computer.',
+        q5: 'Disney+, Max and Apple TV+?', a5: 'They work in beta: sync is generic, so some features (like knowing you’re on the same episode) are limited there.',
+        footer: 'Side by Side is an independent open-source project, not affiliated with YouTube, Netflix, Amazon, Disney, Warner Bros. Discovery, Vimeo or Apple.'
+      },
+      es: {
+        pageTitle: 'Side by Side — vean juntos, desde donde sea',
+        navFeatures: 'Funciones', navHow: 'Cómo funciona', navDownload: 'Descargar', navFaq: 'Preguntas',
+        heroTitle: 'Noche de peli,<br><em>lado a lado.</em>',
+        heroSub: 'Una extensión gratis que sincroniza YouTube, Netflix, Prime Video y más entre dos (u ocho) personas, con videollamada encima de la película.',
+        heroCta: 'Descargar gratis', heroGh: 'Ver en GitHub',
+        heroNote: 'Chrome · Edge · Brave · Firefox · Safari en Mac — sin registro, sin anuncios.',
+        featTitle: 'Todo para ver algo juntos a distancia',
+        featSub: 'Cada quien ve en su propia cuenta. Side by Side solo sincroniza los controles.',
+        f1t: 'Sincronía perfecta', f1d: 'Play, pausa, adelantar y velocidad pasan para todos al mismo tiempo.',
+        f2t: 'Videollamada integrada', f2d: 'Véanse y escúchense en burbujas sobre la peli. Sin malabares con FaceTime.',
+        f3t: 'Espera a todos', f3d: 'Si a alguien se le traba el video, todos pausan hasta que le cargue.',
+        f4t: 'Chat y reacciones', f4d: 'Manden mensajes y emojis voladores sin salir de pantalla completa.',
+        f5t: '3, 2, 1… ¡ya!', f5d: 'Arranquen con cuenta regresiva para que nadie se pierda el inicio.',
+        f6t: 'Invitar con un clic', f6d: 'Manda un enlace por WhatsApp: mete a la otra persona a la sala y al mismo video.',
+        howTitle: 'Cómo funciona',
+        s1t: 'Instalen la extensión', s1d: 'Los dos agregan Side by Side a su navegador. Toma un minuto.',
+        s2t: 'Crea una sala y manda el enlace', s2d: 'Abre un video, toca la extensión y copia el enlace de invitación.',
+        s3t: 'Denle play', s3d: 'Prendan la cámara si quieren. Todo lo que hagas le pasa al otro.',
+        sitesTitle: 'Funciona con',
+        dlTitle: 'Descargar', dlSub: 'Gratis y de código abierto (MIT). Elige tu navegador.',
+        dlChrome: 'Chrome, Edge, Brave, Opera', dlChromeD: 'Descomprime, abre la página de extensiones, activa el modo desarrollador y “Cargar descomprimida”.',
+        dlFirefox: 'Firefox', dlFirefoxD: 'Pronto en la tienda de complementos de Firefox. Mientras, carga el zip desde about:debugging.',
+        dlSafari: 'Safari en Mac', dlSafariD: 'Descomprime, mueve la app a Aplicaciones, ábrela una vez y activa la extensión en Safari.',
+        dlGo: 'Descargar →', dlGuide: 'Guía de instalación paso a paso →',
+        faqTitle: 'Preguntas',
+        q1: '¿Es gratis? ¿Necesito cuenta?', a1: 'Sí, es gratis y no hay registro. Solo necesitas tu propia cuenta de Netflix, Prime Video, etc. para ver esos servicios.',
+        q2: '¿Esto es piratería?', a2: 'No. No se descarga, transmite ni graba nada. Cada quien reproduce desde su cuenta; Side by Side solo manda “play”, “pausa” y “salta a 12:34”.',
+        q3: '¿La videollamada es privada?', a3: 'La llamada va directo entre sus navegadores (WebRTC, cifrada). El servidor solo pasa mensajes de control pequeños y no guarda nada.',
+        q4: '¿Funciona en celular o en la tele?', a4: 'Todavía no: es una extensión para navegador de computadora. Los dos necesitan una compu.',
+        q5: '¿Disney+, Max y Apple TV+?', a5: 'Funcionan en beta: la sincronía es genérica, así que algunas cosas (como saber si están en el mismo episodio) son limitadas.',
+        footer: 'Side by Side es un proyecto independiente de código abierto, sin relación con YouTube, Netflix, Amazon, Disney, Warner Bros. Discovery, Vimeo ni Apple.'
+      }
+    };
+  </script>
+  <script src="i18n.js"></script>
+</head>
+<body>
+  <div class="glow"></div>
+  <div class="wrap">
+    <nav>
+      <a class="brand" href="./"><img src="logo.svg" alt=""> Side by Side</a>
+      <div class="links">
+        <a href="#features" data-t="navFeatures"></a>
+        <a href="#how" data-t="navHow"></a>
+        <a href="#download" data-t="navDownload"></a>
+        <a href="#faq" data-t="navFaq"></a>
+        <button class="lang"></button>
+      </div>
+    </nav>
+
+    <header class="hero">
+      <h1 data-t="heroTitle"></h1>
+      <p data-t="heroSub"></p>
+      <div class="cta-row">
+        <a class="btn primary" href="#download"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 21h16"/></svg><span data-t="heroCta"></span></a>
+        <a class="btn" href="https://github.com/pacocuevasg/side-by-side"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.3-3.1-.2-.4-.6-1.6.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.6 18.3 5 18.3 5c.7 1.6.2 2.8.1 3.2.8.8 1.3 1.9 1.3 3.1 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5Z"/></svg><span data-t="heroGh"></span></a>
+      </div>
+      <p class="small" style="margin-top:16px" data-t="heroNote"></p>
+      <div class="shot"><img src="hero.png" alt="Side by Side running on top of a video, with two video-call bubbles"></div>
+    </header>
+
+    <section id="features">
+      <h2 data-t="featTitle"></h2>
+      <p class="sub" data-t="featSub"></p>
+      <div class="grid">
+        <div class="card"><div class="ic">⏯️</div><h3 data-t="f1t"></h3><p data-t="f1d"></p></div>
+        <div class="card"><div class="ic">📹</div><h3 data-t="f2t"></h3><p data-t="f2d"></p></div>
+        <div class="card"><div class="ic">⏳</div><h3 data-t="f3t"></h3><p data-t="f3d"></p></div>
+        <div class="card"><div class="ic">💬</div><h3 data-t="f4t"></h3><p data-t="f4d"></p></div>
+        <div class="card"><div class="ic">🎬</div><h3 data-t="f5t"></h3><p data-t="f5d"></p></div>
+        <div class="card"><div class="ic">🔗</div><h3 data-t="f6t"></h3><p data-t="f6d"></p></div>
+      </div>
+    </section>
+
+    <section id="how">
+      <h2 data-t="howTitle"></h2>
+      <p class="sub"></p>
+      <div class="steps">
+        <div class="card"><h3 data-t="s1t"></h3><p data-t="s1d"></p></div>
+        <div class="card"><h3 data-t="s2t"></h3><p data-t="s2d"></p></div>
+        <div class="card"><h3 data-t="s3t"></h3><p data-t="s3d"></p></div>
+      </div>
+      <h3 style="text-align:center;margin:44px 0 16px;color:var(--muted);font-size:15px;text-transform:uppercase;letter-spacing:.08em" data-t="sitesTitle"></h3>
+      <div class="sites">
+        <span class="chip">YouTube</span><span class="chip">Netflix</span><span class="chip">Prime Video</span><span class="chip">Vimeo</span>
+        <span class="chip">Disney+<small>beta</small></span><span class="chip">Max<small>beta</small></span><span class="chip">Apple TV+<small>beta</small></span>
+      </div>
+    </section>
+
+    <section id="download">
+      <h2 data-t="dlTitle"></h2>
+      <p class="sub" data-t="dlSub"></p>
+      <div class="downloads">
+        <a class="card dl" href="https://github.com/pacocuevasg/side-by-side/releases/latest/download/side-by-side-chrome.zip">
+          <b data-t="dlChrome"></b><span data-t="dlChromeD"></span><span class="go" data-t="dlGo"></span></a>
+        <a class="card dl" href="https://github.com/pacocuevasg/side-by-side/releases/latest/download/side-by-side-firefox.zip">
+          <b data-t="dlFirefox"></b><span data-t="dlFirefoxD"></span><span class="go" data-t="dlGo"></span></a>
+        <a class="card dl" href="https://github.com/pacocuevasg/side-by-side/releases/latest/download/side-by-side-safari-macos.zip">
+          <b data-t="dlSafari"></b><span data-t="dlSafariD"></span><span class="go" data-t="dlGo"></span></a>
+      </div>
+      <p style="text-align:center;margin-top:18px"><a class="small" href="https://github.com/pacocuevasg/side-by-side#install" data-t="dlGuide"></a></p>
+    </section>
+
+    <section id="faq">
+      <h2 data-t="faqTitle"></h2>
+      <p class="sub"></p>
+      <details><summary data-t="q1"></summary><p data-t="a1"></p></details>
+      <details><summary data-t="q2"></summary><p data-t="a2"></p></details>
+      <details><summary data-t="q3"></summary><p data-t="a3"></p></details>
+      <details><summary data-t="q4"></summary><p data-t="a4"></p></details>
+      <details><summary data-t="q5"></summary><p data-t="a5"></p></details>
+    </section>
+
+    <footer>
+      <p><a href="https://github.com/pacocuevasg/side-by-side">GitHub</a> · MIT License · <button class="lang" style="font-size:12px"></button></p>
+      <p data-t="footer"></p>
+    </footer>
+  </div>
+</body>
+</html>

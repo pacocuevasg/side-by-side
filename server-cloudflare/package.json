@@ -1,0 +1,15 @@
+{
+  "name": "side-by-side-cloudflare",
+  "version": "1.1.0",
+  "private": true,
+  "description": "Side by Side sync server for Cloudflare Workers + Durable Objects (works on the free plan).",
+  "scripts": {
+    "dev": "wrangler dev --port 8788",
+    "deploy": "wrangler deploy",
+    "test": "cd ../server && SERVER_URL=ws://localhost:8788 node test.js"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  },
+  "license": "MIT"
+}

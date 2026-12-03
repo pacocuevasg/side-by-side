@@ -1,0 +1,212 @@
+{
+  "appName": {
+    "message": "Side by Side"
+  },
+  "appDesc": {
+    "message": "Watch YouTube, Netflix, Prime Video and more in sync with someone far away — and see each other while you watch."
+  },
+  "tagline": {
+    "message": "Watch together, from anywhere."
+  },
+  "yourName": {
+    "message": "Your name"
+  },
+  "namePlaceholder": {
+    "message": "What should others see?"
+  },
+  "createRoom": {
+    "message": "Create a room"
+  },
+  "orJoin": {
+    "message": "or join with a code"
+  },
+  "join": {
+    "message": "Join"
+  },
+  "serverSettings": {
+    "message": "Server settings"
+  },
+  "serverUrl": {
+    "message": "Server URL"
+  },
+  "connecting": {
+    "message": "Connecting…"
+  },
+  "nConnected": {
+    "message": "$1 connected"
+  },
+  "waitingForSomeone": {
+    "message": "Waiting for someone"
+  },
+  "shareCode": {
+    "message": "Share the link or this code with the other person"
+  },
+  "copyInvite": {
+    "message": "Copy invite link"
+  },
+  "copied": {
+    "message": "Copied! Paste it in WhatsApp, iMessage…"
+  },
+  "inThisRoom": {
+    "message": "In this room"
+  },
+  "otherWillShow": {
+    "message": "The other person will show up here"
+  },
+  "step1": {
+    "message": "Open the same video on YouTube, Netflix, Prime Video…"
+  },
+  "step2": {
+    "message": "Play, pause or skip — it happens for both of you."
+  },
+  "step3": {
+    "message": "Tap the camera button on the video to see each other."
+  },
+  "leaveRoom": {
+    "message": "Leave room"
+  },
+  "typeNameFirst": {
+    "message": "Type your name first"
+  },
+  "badCode": {
+    "message": "That code doesn't look right"
+  },
+  "youSuffix": {
+    "message": " (you)"
+  },
+  "inviteText": {
+    "message": "Let's watch something together 🍿 $1"
+  },
+  "peerJoined": {
+    "message": "$1 joined the room"
+  },
+  "peerLeft": {
+    "message": "$1 left the room"
+  },
+  "invalidServer": {
+    "message": "Invalid server URL"
+  },
+  "cantConnect": {
+    "message": "Could not connect to the server"
+  },
+  "adPlaying": {
+    "message": "Ad playing · you'll be re-synced when it ends"
+  },
+  "pressPlayOnce": {
+    "message": "Press play once here so the browser allows playback"
+  },
+  "actPlay": {
+    "message": "pressed play"
+  },
+  "actPause": {
+    "message": "paused"
+  },
+  "actSeek": {
+    "message": "jumped to $1"
+  },
+  "actSync": {
+    "message": "synced you up"
+  },
+  "actRate": {
+    "message": "set the speed to $1×"
+  },
+  "waitingFor": {
+    "message": "Waiting for $1 to load…"
+  },
+  "camDenied": {
+    "message": "Camera permission denied. Allow it from the lock icon in the address bar."
+  },
+  "camError": {
+    "message": "Could not open the camera or microphone"
+  },
+  "roomTitle": {
+    "message": "Side by Side · $1"
+  },
+  "roomAlone": {
+    "message": "Room $1"
+  },
+  "reconnecting": {
+    "message": "Reconnecting…"
+  },
+  "offline": {
+    "message": "offline"
+  },
+  "waitingShort": {
+    "message": "waiting for someone…"
+  },
+  "openVideo": {
+    "message": "open a video"
+  },
+  "adShort": {
+    "message": "ad playing"
+  },
+  "inSync": {
+    "message": "in sync · $1"
+  },
+  "host": {
+    "message": "host"
+  },
+  "you": {
+    "message": "You"
+  },
+  "guest": {
+    "message": "Guest"
+  },
+  "isWatching": {
+    "message": "$1 is watching"
+  },
+  "goToVideo": {
+    "message": "Go to video"
+  },
+  "close": {
+    "message": "Close"
+  },
+  "clickToHear": {
+    "message": "🔊 Click to hear"
+  },
+  "tipMinimize": {
+    "message": "Side by Side — click to minimise"
+  },
+  "tipCallOn": {
+    "message": "Turn on camera and mic"
+  },
+  "tipCallOff": {
+    "message": "Turn off camera and mic"
+  },
+  "tipMic": {
+    "message": "Microphone"
+  },
+  "tipCam": {
+    "message": "Camera"
+  },
+  "tipReact": {
+    "message": "Reactions"
+  },
+  "tipChat": {
+    "message": "Chat"
+  },
+  "tipInvite": {
+    "message": "Copy invite link"
+  },
+  "tipCountdown": {
+    "message": "Start together: 3, 2, 1…"
+  },
+  "inviteCopied": {
+    "message": "Invite link copied — send it to anyone"
+  },
+  "chatPlaceholder": {
+    "message": "Message…"
+  },
+  "chatEmpty": {
+    "message": "Say hi 👋"
+  },
+  "countdownBy": {
+    "message": "$1 started a countdown"
+  },
+  "joinPrompt": {
+    "message": "Join room $1"
+  },
+  "joinedRoom": {
+    "message": "You're in room $1"
+  }
+}
